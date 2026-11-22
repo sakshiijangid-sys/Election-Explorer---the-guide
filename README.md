@@ -1,20 +1,45 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+It is a useful website for users which are trying to understand elections and are first time voters.
 
-# Run and deploy your AI Studio app
+# Tech Stack
 
-This contains everything you need to run your app locally.
+Frontend: Built with React 18 and TypeScript for a robust, type-safe user experience.
 
-View your app in AI Studio: https://ai.studio/apps/8a06c4ff-6b2e-4dec-ad49-42588eb89c8e
+Styling: Powered by Tailwind CSS for a modern, responsive, and high-performance "vibrant-minimalist" design.
 
-## Run Locally
+Animations: Utilizes Framer Motion (motion/react) for smooth transitions, staggered entrances, and the unique swiveling roadmap path.
 
-**Prerequisites:**  Node.js
+Backend & Auth: Integrated with Firebase (Auth & Firestore) for real-time progress saving, XP tracking, and secure user profiles.
 
+Visuals: Uses Lucide React for consistent iconography and Recharts for data-driven election simulations.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## UI/UX Features
+
+🐍 Swirl Path Navigation: A unique, game-like vertical timeline that turns learning levels into a visual journey.
+
+🏆 XP & Achievement System: Instant feedback with XP rewards and real-time badge awarding (e.g., "Ballot Master", "Global Envoy").
+
+🎮 Interactive Learning: Modular lessons with built-in quizzes and logic-gate progression.
+
+📊 Election Simulator: A visual sandbox where users can see how voter turnout and bias impact election results.
+
+📱 Fully Responsive: A "Desktop-First Precision" design that adapts seamlessly to mobile devices for learning on the go.
+
+## Problems It Solves
+
+Civic Illiteracy: Simplifies complex democratic concepts into bite-sized, digestible modules.
+
+Voter Apathy: Engages younger audiences by gamifying the learning experience and showing the direct impact of a single vote.
+
+Information Overload: Provides a structured, linear path to understanding rights, registry steps, and election timelines.
+
+Misinformation: Educates users on factual democratic processes and the importance of being an "informed citizen."
+
+## Why Election Explorer?
+
+It’s Empowering: It transforms the passive act of reading into an active experience of "mastering" democracy.
+
+It’s Transparent: By simulating elections, it demystifies how winners are actually calculated and how systems differ globally.
+
+It’s Collaborative: Built to support real-time data, ensuring users can compete for XP and showcase their "Civics Scholar" status.
+
+It’s Future-Ready: Scalable infrastructure allows for the addition of new levels as election laws evolve.
