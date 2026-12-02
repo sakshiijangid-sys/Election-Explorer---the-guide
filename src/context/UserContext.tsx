@@ -23,11 +23,17 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!auth || !db) {
+      setLoading(false);
+      return;
+    }
+    const firestore = db;
+
     const unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       
       if (firebaseUser) {
-        const userDocRef = doc(db, 'users', firebaseUser.uid);
+        const userDocRef = doc(firestore, 'users', firebaseUser.uid);
         
         // Listen for real-time updates to user profile
         const unsubscribeProfile = onSnapshot(userDocRef, (docSnap) => {
@@ -150,7 +156,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addXp = async (amount: number) => {
-    if (!user || !profile) return;
+    if (!user || !profile || !db) return;
     const userDocRef = doc(db, 'users', user.uid);
     try {
       await updateDoc(userDocRef, {
@@ -163,7 +169,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   };
 
   const completeModule = async (moduleId: string) => {
-    if (!user || !profile) return;
+    if (!user || !profile || !db) return;
     if (profile.completedModules.includes(moduleId)) return;
     
     const userDocRef = doc(db, 'users', user.uid);
@@ -227,7 +233,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   };
 
   const awardBadge = async (badgeId: string) => {
-    if (!user || !profile) return;
+    if (!user || !profile || !db) return;
     if (profile.badges.some(b => b.id === badgeId)) return;
 
     const userDocRef = doc(db, 'users', user.uid);
@@ -249,6 +255,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   };
 
   const handleLogout = async () => {
+    if (!auth) return;
     try {
       await auth.signOut();
     } catch (error) {
